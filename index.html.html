@@ -15,65 +15,64 @@ header{padding:4px 2vw;gap:4px}.tools{gap:4px}.tools button{padding:4px 6px}main
 @media(min-width:800px) and (max-width:1100px){main{grid-template-columns:minmax(125px,19%) minmax(0,1fr) minmax(155px,24%)}.right{grid-column:auto}.left .map button{font-size:9px}.object-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.room-art{max-width:85px}}
 
-/* Discord Activity fit: responsive width and shorter in-app scrolling. */
-html,body{width:100%;min-width:0;min-height:100%;overflow-x:hidden}
-header{padding:6px 12px;gap:6px}
+/* Discord chat-visible layout test: CSS only; game logic remains unchanged. */
+html,body{max-width:100%;overflow-x:hidden}
+header{padding:10px 14px;gap:8px}
+header h1{font-size:clamp(19px,2.7vw,27px);letter-spacing:.07em}
+header .sub{font-size:11px;margin-top:2px}
 header .tools{gap:4px}
-header .tools button{padding:4px 7px;font-size:11px}
-main{width:100%;max-width:none;margin:5px auto;padding:0 6px;gap:6px;align-items:stretch}
+header .tools button{padding:5px 8px;font-size:11px}
+main{width:calc(100% - 16px);max-width:1450px;margin:8px auto 12px;gap:8px;grid-template-columns:minmax(160px,200px) minmax(0,1fr)}
 main>.panel{min-width:0}
-main>section.panel{min-height:0}
-.history{max-height:clamp(65px,14dvh,150px);min-height:55px}
-.room{min-height:0}
-.room-art{max-width:90px}
-footer,.footer{font-size:10px}
-@media(max-width:760px){
-  main{grid-template-columns:minmax(96px,23%) minmax(0,1fr);gap:5px}
-  .left{padding:5px}
-  .left .heading{font-size:10px;letter-spacing:.08em}
-  .left .small{font-size:10px;line-height:1.25}
-  .left button{font-size:10px;padding:4px}
-  .left .map{gap:3px}
-  .left .map button{font-size:9px;min-height:27px;padding:3px 1px}
-  .left .directions{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
-  .left .directions button{font-size:10px}
-  .room{padding:6px;gap:5px}
-  .room h2{font-size:19px;line-height:1.05}
-  .room p{font-size:11px;line-height:1.25}
-  .room .eyebrow{font-size:9px}
-  .room-art{width:25%;max-width:72px;min-width:45px;aspect-ratio:1}
-  .character{padding:4px 6px;font-size:11px}
-  main>section.panel .padded{padding:5px}
-  .heading{font-size:10px;margin-bottom:3px}
-  .object-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
-  .object-grid button{font-size:10px;min-height:27px;padding:3px 4px;gap:4px}
-  .interaction{padding:5px;margin-top:4px;font-size:11px}
-  .action-row button{font-size:10px;padding:3px 5px}
-  .history{max-height:11dvh;min-height:48px;padding:4px 6px;font-size:11px}
-  .entry{padding:3px 0}
-  .command{gap:4px}
-  .command input{font-size:11px;padding:5px}
-  .command button{font-size:10px;padding:4px 6px}
-  main>.right{grid-column:1/-1;max-height:125px;overflow:auto}
-  .right .tabs button{font-size:10px;padding:5px 3px}
-  .right .padded{padding:5px 7px}
-  .inventory-item{padding:4px 6px;margin-bottom:3px}
-  .inventory-item strong,.inventory-item p{font-size:10px}
-  .fragment{height:22px}
-  header{padding:5px 8px}
-  h1{font-size:clamp(17px,4vw,23px);letter-spacing:.08em}
-  .sub{font-size:10px}
+.right{grid-column:1/-1}
+.padded{padding:11px}
+.room{padding:14px;gap:12px;min-height:0}
+.room h2{font-size:clamp(23px,3vw,29px);margin:5px 0 8px}
+.room p{font-size:13px;line-height:1.4}
+.room-art{width:28%;max-width:150px}
+.map button{font-size:11px;padding:6px 2px;min-height:38px;overflow-wrap:anywhere}
+.directions{margin-top:8px}
+.directions button{padding:6px 2px}
+.character{padding:8px 12px}
+.object-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.object-grid button{min-height:36px;padding:7px;font-size:12px}
+@media(max-width:680px){
+ main{display:grid;grid-template-columns:minmax(0,1fr);width:calc(100% - 12px);margin:6px auto;gap:7px}
+ .left,.right{grid-column:1}
+ .left .map{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .left .directions{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .room{padding:12px;gap:10px}
+ .room-art{width:28%;max-width:115px}
+ .room h2{font-size:24px}
+ header{padding:8px 10px}
 }
-@media(max-height:650px){
-  header{padding-top:3px;padding-bottom:3px}
-  main{margin-top:3px;margin-bottom:3px}
-  .room{padding-top:4px;padding-bottom:4px}
-  .room h2{font-size:18px}
-  .history{max-height:10dvh;min-height:42px}
-  .left .small{margin-top:3px!important}
-  .right{max-height:105px!important}
-}
+@media(max-width:420px){.room{flex-wrap:wrap}.room-art{width:100%;max-width:130px}.tools button{font-size:10px}}
 
+/* Discord short-stage test: fit within the activity viewport, scroll inside panels. */
+html,body{height:100%;min-height:0}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{flex:0 0 auto;padding:4px 10px;gap:4px}
+header h1{font-size:19px}
+header .sub{font-size:10px;margin-top:0}
+header .tools button{padding:3px 6px;font-size:10px}
+main{flex:1 1 auto;min-height:0;height:auto;overflow:hidden;margin:4px auto;gap:6px;align-items:stretch;width:calc(100% - 12px)}
+main>.panel{min-height:0;max-height:100%;overflow-y:auto;overscroll-behavior:contain}
+.right{grid-column:auto}
+.footer{flex:0 0 auto;margin:0 auto 2px;font-size:10px}
+.room{padding:6px 9px;gap:7px;min-height:0}
+.room h2{font-size:22px;margin:2px 0 4px}
+.room p{font-size:12px;line-height:1.3}
+.room-art{max-width:85px;width:22%}
+.character{padding:4px 8px}
+.padded{padding:6px 8px}
+.map button{min-height:29px;padding:3px 2px;font-size:10px}
+.directions{margin-top:5px}
+.directions button{padding:3px 2px}
+.object-grid button{min-height:28px;padding:4px 6px}
+.history{min-height:65px;max-height:110px}
+@media(min-width:720px){main{grid-template-columns:minmax(140px,22%) minmax(0,1fr) minmax(140px,22%)}.right{grid-column:auto}}
+@media(max-width:719px){main{grid-template-columns:minmax(130px,30%) minmax(0,1fr)}.right{grid-column:1/-1;max-height:38%}.room-art{max-width:70px}}
+@media(max-height:550px){header .sub{display:none}.room-art{max-width:64px}.room h2{font-size:20px}.footer{display:none}}
 </style></head><body>
 <header><div><h1>HIDDEN AGENDAS</h1><div class="sub">Case 01 — The Stranger Behind the Screen</div></div><div class="tools"><span id="saveStatus" class="status" aria-live="polite"></span><button id="help">How to play</button><button id="export">Export save</button><button id="import">Load save</button><button id="reset">New game</button><input id="file" type="file" accept=".json,application/json" hidden></div></header>
 <main><aside class="panel left padded"><div class="heading">Room map</div><div id="map" class="map"></div><div class="directions" id="directions"></div><div class="divider"></div><div class="heading">Investigation</div><div class="progress-line"><span>Note fragments</span><strong id="count">0 / 4</strong></div><div class="fragments" id="fragments"></div><p class="small">Intuition guides. Evidence establishes truth.</p><div class="divider"></div><button id="consult" style="width:100%">Consult Idle Lurker</button><p class="small" style="margin-top:8px">Your investigative companion offers hints without solving the case for you.</p></aside>
