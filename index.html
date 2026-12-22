@@ -73,7 +73,91 @@ main>.panel{min-height:0;max-height:100%;overflow-y:auto;overscroll-behavior:con
 @media(min-width:720px){main{grid-template-columns:minmax(140px,22%) minmax(0,1fr) minmax(140px,22%)}.right{grid-column:auto}}
 @media(max-width:719px){main{grid-template-columns:minmax(130px,30%) minmax(0,1fr)}.right{grid-column:1/-1;max-height:38%}.room-art{max-width:70px}}
 @media(max-height:550px){header .sub{display:none}.room-art{max-width:64px}.room h2{font-size:20px}.footer{display:none}}
-</style></head><body>
+</style><style id="discord-compact-viewport-v2">
+/* Discord pop-out compact layout — non-destructive CSS-only override.
+   Keeps the entire game frame within the viewport; panels scroll independently when needed. */
+html,body{width:100%;height:100%;min-height:0;overflow:hidden}
+body{display:flex;flex-direction:column;font-size:clamp(11px,1.45vw,13px);line-height:1.32}
+header{flex:0 0 auto;padding:5px 10px;gap:5px;flex-wrap:nowrap;min-height:0}
+header h1{font-size:clamp(15px,2.5vw,22px);letter-spacing:.055em}
+header .sub{font-size:10px;margin-top:0}
+.tools{gap:3px;justify-content:flex-end}
+.tools button{padding:3px 6px;font-size:10px;white-space:nowrap}
+#saveStatus{font-size:10px}
+main{flex:1 1 auto;min-height:0;width:calc(100% - 12px);max-width:none;margin:6px auto;display:grid;grid-template-columns:minmax(125px,20%) minmax(0,1fr) minmax(145px,23%);gap:6px;align-items:stretch}
+main>.panel{min-width:0;min-height:0;max-height:100%;overflow:auto;overscroll-behavior:contain}
+main>.right{grid-column:auto}
+.panel{border-radius:5px}.padded{padding:8px}.heading{margin-bottom:5px;font-size:10px;letter-spacing:.06em}
+.map{gap:2px}.map button{min-height:30px;padding:3px 1px;font-size:9px}
+.directions{margin-top:6px;gap:2px}.directions button{padding:4px 1px;font-size:10px}
+.divider{margin:7px 0}.fragments{margin:4px 0 7px}.fragment{height:23px}
+.room{min-height:0;padding:9px 10px;gap:8px}.room:before{inset:3px}
+.room h2{font-size:clamp(17px,2.5vw,25px);margin:4px 0 5px}.room p{font-size:11px;line-height:1.3}
+.room-art{width:24%;max-width:120px;max-height:115px}
+.character{padding:5px 9px;gap:5px}.object-grid{grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:4px}
+.object-grid button{min-height:29px;padding:5px;font-size:11px}
+.interaction{margin-top:5px;padding:7px}.action-row{margin-top:5px;gap:3px}.action-row button{padding:4px 6px;font-size:10px}
+.history{min-height:45px;max-height:100px;padding:6px}.entry{padding:3px 0}
+.command{margin-top:4px}.command input{padding:5px;font-size:11px}
+.tabs button{padding:6px 2px;font-size:10px}.inventory-item{padding:5px;margin-bottom:4px}
+#sidebar{padding:8px}button{padding:5px 7px;font-size:11px}input,textarea{padding:5px}
+.footer{flex:0 0 auto;margin:0 auto 3px;font-size:9px}
+@media(max-width:700px){
+ main{grid-template-columns:minmax(105px,23%) minmax(0,1fr) minmax(115px,24%);gap:4px;width:calc(100% - 8px)}
+ .room-art{width:18%;max-height:80px}.room{padding:6px}.room h2{font-size:17px}
+ .tools button{font-size:9px;padding:2px 3px}header{padding:3px 5px}
+ .map button{font-size:8px;min-height:25px}.padded{padding:5px}
+}
+@media(max-width:470px){
+ header{flex-wrap:wrap}.tools{width:100%;justify-content:flex-start}
+ main{grid-template-columns:minmax(92px,29%) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(75px,27%)}
+ main>.left{grid-row:1/3}main>section.panel{grid-column:2;grid-row:1}
+ main>.right{grid-column:2;grid-row:2}
+ .room-art{display:none}.room h2{font-size:16px}
+}
+@media(max-height:540px){
+ header .sub{display:none}.footer{display:none}.room-art{max-height:65px}
+ .room{padding:5px 8px}.room h2{margin:2px 0 3px}.history{max-height:65px}
+}
+</style>
+<style id="discord-fit-entire-game-v3">
+/* Single scaled stage: the page and the main game panels never scroll. */
+html{width:100%;height:100%;overflow:hidden!important}
+body{position:absolute!important;top:0;left:0;width:1120px!important;height:auto!important;min-height:0!important;max-width:none!important;display:block!important;overflow:visible!important;transform-origin:top left;transform:scale(var(--game-fit,1));font-size:13px;line-height:1.3}
+header{padding:6px 12px!important;flex-wrap:nowrap!important}
+main{display:grid!important;grid-template-columns:200px minmax(0,1fr) 240px!important;grid-template-rows:auto!important;width:1108px!important;max-width:none!important;height:auto!important;min-height:0!important;overflow:visible!important;align-items:start!important;gap:7px!important;margin:7px auto!important;flex:none!important}
+main>.panel{grid-column:auto!important;grid-row:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+main>.left,main>.right{grid-column:auto!important;grid-row:auto!important;max-height:none!important}
+.room-art{display:block!important;max-width:100px!important;width:24%!important}
+.room{flex-wrap:nowrap!important}
+.footer{display:block!important;margin:5px auto!important;width:1108px!important}
+.history{max-height:125px!important;overflow-y:auto!important}
+.tools{width:auto!important}
+</style>
+<script id="fit-entire-game-script">
+(function(){
+  const STAGE_WIDTH=1120;
+  let queued=false;
+  function fit(){
+    queued=false;
+    const body=document.body;
+    if(!body)return;
+    // Transform changes appearance, not layout measurements.
+    const h=Math.max(400,body.scrollHeight,body.getBoundingClientRect().height / (Number(getComputedStyle(body).getPropertyValue('--game-fit'))||1));
+    const scale=Math.min(1,window.innerWidth/STAGE_WIDTH,window.innerHeight/(h+2));
+    body.style.setProperty('--game-fit',String(Math.max(.15,scale)));
+  }
+  function queue(){if(!queued){queued=true;requestAnimationFrame(fit)}}
+  window.addEventListener('resize',queue);
+  window.addEventListener('load',queue);
+  document.addEventListener('DOMContentLoaded',function(){
+    queue();
+    const observer=new MutationObserver(queue);
+    observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden','class']});
+  });
+})();
+</script>
+</head><body>
 <header><div><h1>HIDDEN AGENDAS</h1><div class="sub">Case 01 — The Stranger Behind the Screen</div></div><div class="tools"><span id="saveStatus" class="status" aria-live="polite"></span><button id="help">How to play</button><button id="export">Export save</button><button id="import">Load save</button><button id="reset">New game</button><input id="file" type="file" accept=".json,application/json" hidden></div></header>
 <main><aside class="panel left padded"><div class="heading">Room map</div><div id="map" class="map"></div><div class="directions" id="directions"></div><div class="divider"></div><div class="heading">Investigation</div><div class="progress-line"><span>Note fragments</span><strong id="count">0 / 4</strong></div><div class="fragments" id="fragments"></div><p class="small">Intuition guides. Evidence establishes truth.</p><div class="divider"></div><button id="consult" style="width:100%">Consult Idle Lurker</button><p class="small" style="margin-top:8px">Your investigative companion offers hints without solving the case for you.</p></aside>
 <section class="panel"><div class="room" id="room"><div class="room-copy"><div class="eyebrow" id="location"></div><h2 id="roomName"></h2><p id="description"></p></div><div class="room-art" id="roomArt" role="img" aria-label="Illustration of the current room"></div></div><div class="character" id="character"></div><div class="padded"><div class="heading">Explore the room</div><div id="objects" class="object-grid"></div><div id="interaction" class="interaction" hidden></div></div><div class="padded" style="padding-top:0"><div class="heading">Investigation log</div><div id="history" class="history" role="log" aria-live="polite"></div><form class="command" id="commandForm"><input id="command" aria-label="Game command" placeholder="Try LOOK, EXAMINE lamp, NORTH…" autocomplete="off"><button class="primary" type="submit">Enter</button></form><p class="small" style="margin-top:8px">Click objects or enter commands. Use HELP for the command list.</p></div></section>
