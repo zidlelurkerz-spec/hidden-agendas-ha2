@@ -138,6 +138,57 @@ main>.panel{min-height:0!important;max-height:100%!important;overflow-y:auto!imp
 .footer{flex:0 0 auto!important;margin:0 auto 3px!important}
 @media(max-width:760px){main>.right{grid-column:auto!important}main{grid-template-columns:minmax(135px,25%) minmax(0,1fr) minmax(135px,25%)!important}}
 </style>
+
+<style id="ha2-v5-wide-discord-redesign">
+/* Use horizontal space rather than trying to enlarge Discord's fixed viewport. */
+@media (min-width:680px){
+  header{padding:4px 8px!important;flex-wrap:nowrap!important}
+  header .tools{justify-content:flex-end}
+  main{width:calc(100% - 8px)!important;max-width:none!important;gap:5px!important;grid-template-columns:minmax(180px,27%) minmax(0,1fr) minmax(180px,25%)!important}
+  main>.right{grid-column:auto!important;max-height:100%!important}
+  .map{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:3px!important}
+  .map button{font-size:10px!important;min-height:32px!important;line-height:1.15!important}
+  .room{display:flex!important;align-items:center!important;flex-wrap:nowrap!important}
+  .room-copy{flex:1 1 auto!important;min-width:0!important}
+  .room-art{width:23%!important;max-width:100px!important;flex:0 0 auto!important}
+  .object-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important}
+  .object-grid button{font-size:11px!important;padding:4px!important;min-height:30px!important}
+  .padded{padding:6px!important}
+  .heading{margin-bottom:5px!important}
+  .tabs button{padding:5px 2px!important}
+  .interaction{padding:6px!important;margin-top:6px!important}
+  .history{max-height:clamp(70px,20dvh,130px)!important;min-height:65px!important}
+}
+@media (min-width:680px) and (max-width:850px){
+  main{grid-template-columns:minmax(155px,26%) minmax(0,1fr) minmax(145px,23%)!important}
+  .object-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+
+/* V6: slightly more horizontal room, V5 vertical layout retained. */
+@media(min-width:720px){main{width:calc(100% - 6px);max-width:1600px;gap:5px;grid-template-columns:minmax(135px,21%) minmax(0,1fr) minmax(135px,21%)}.right{grid-column:auto}}
+@media(min-width:1101px){main{grid-template-columns:minmax(160px,21%) minmax(0,1fr) minmax(160px,21%)}}
+</style>
+
+<style id="ha2-v7-fit-without-center-scroll">
+/* V7: preserve V6 horizontal design; compress the center column vertically. */
+@media (min-width:680px) {
+  header { padding-top:2px!important; padding-bottom:2px!important; }
+  main { margin-top:3px!important; margin-bottom:3px!important; }
+  .room { padding:4px 7px!important; gap:6px!important; }
+  .room h2 { font-size:19px!important; margin:1px 0 2px!important; }
+  .room p { font-size:12px!important; line-height:1.2!important; }
+  .room-art { max-width:72px!important; }
+  .character { padding:3px 7px!important; }
+  .object-grid { gap:3px!important; }
+  .object-grid button { min-height:25px!important; padding:2px 5px!important; font-size:11px!important; }
+  .heading { margin-bottom:3px!important; }
+  .history { min-height:52px!important; max-height:85px!important; padding:5px 8px!important; }
+  .entry { padding:2px 0!important; }
+  .command { margin-top:3px!important; }
+  .command input { padding:5px!important; }
+  .footer { font-size:10px!important; }
+}
+</style>
 </head><body>
 <header><div><h1>HIDDEN AGENDAS</h1><div class="sub">Case 01 — The Stranger Behind the Screen</div></div><div class="tools"><span id="saveStatus" class="status" aria-live="polite"></span><button id="help">How to play</button><button id="export">Export save</button><button id="import">Load save</button><button id="reset">New game</button><input id="file" type="file" accept=".json,application/json" hidden></div></header>
 <main><aside class="panel left padded"><div class="heading">Room map</div><div id="map" class="map"></div><div class="directions" id="directions"></div><div class="divider"></div><div class="heading">Investigation</div><div class="progress-line"><span>Note fragments</span><strong id="count">0 / 4</strong></div><div class="fragments" id="fragments"></div><p class="small">Intuition guides. Evidence establishes truth.</p><div class="divider"></div><button id="consult" style="width:100%">Consult Idle Lurker</button><p class="small" style="margin-top:8px">Your investigative companion offers hints without solving the case for you.</p></aside>
